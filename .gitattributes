@@ -1,0 +1,7 @@
+# Normalisasi line ending: LF di repo, apa pun di working tree Windows.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
