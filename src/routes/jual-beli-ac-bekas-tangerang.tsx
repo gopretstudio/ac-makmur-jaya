@@ -1,18 +1,30 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { BlogPost } from '../components/blog/BlogPost'
+import { articleLd, breadcrumbLd, seoHead } from '../lib/seo'
 
 export const Route = createFileRoute('/jual-beli-ac-bekas-tangerang')({
-  head: () => ({
-    meta: [
-      { title: 'Jual Beli AC Bekas Tangerang – AC Makmur Jaya' },
-      {
-        name: 'description',
-        content:
-          'AC Makmur Jaya | Jual Beli AC Bekas dan Barang Elektronik Lainnya di Tangerang. Hubungi: 083152828047',
-      },
-      { name: 'robots', content: 'max-image-preview:large' },
-    ],
-  }),
+  head: () =>
+    seoHead({
+      title: 'Jual Beli AC Bekas Tangerang – AC Makmur Jaya',
+      description:
+        'Cara jual AC bekas di Tangerang: terima AC rusak atau mati total, penawaran harga wajar, pengambilan langsung ke lokasi. Hubungi AC Makmur Jaya 0831-5282-8047.',
+      path: '/jual-beli-ac-bekas-tangerang',
+      type: 'article',
+      image: 'https://www.acmakmurjaya.com/images/artikel-1.jpg',
+      jsonLd: [
+        articleLd({
+          headline: 'Jual Beli AC Bekas Tangerang',
+          description:
+            'Panduan jual AC bekas di Tangerang: kondisi yang diterima, cara penawaran, dan pengambilan langsung ke lokasi oleh AC Makmur Jaya.',
+          image: '/images/artikel-1.jpg',
+          path: '/jual-beli-ac-bekas-tangerang',
+        }),
+        breadcrumbLd([
+          { name: 'Home', path: '/' },
+          { name: 'Jual Beli AC Bekas Tangerang', path: '/jual-beli-ac-bekas-tangerang' },
+        ]),
+      ],
+    }),
   component: PostAc,
 })
 

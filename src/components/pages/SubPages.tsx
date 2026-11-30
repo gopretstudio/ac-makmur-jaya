@@ -66,7 +66,7 @@ export function LayananPage() {
     <main>
       <PageHero />
       <BreadcrumbBar label="Layanan" />
-      <Services />
+      <Services headingLevel="h1" />
       <GalleryStrip />
       <section className="py-[65px]">
         <div className="pw">
@@ -112,9 +112,9 @@ export function KontakPage() {
         <div className="pw grid grid-cols-2 items-start gap-x-[3.2%] max-[680px]:grid-cols-1 max-[680px]:gap-y-[30px] max-[680px]:px-[9px]">
           <div className="px-[50px] pt-[50px] pb-[26.7px] max-[680px]:p-0">
             <div>
-              <h4 className="mb-[17.5px] font-display text-[35px] leading-[49px] font-semibold text-[#303030] max-[680px]:mb-[15px] max-[680px]:text-[25px] max-[680px]:leading-[35px]">
+              <h1 className="mb-[17.5px] font-display text-[35px] leading-[49px] font-semibold text-[#303030] max-[680px]:mb-[15px] max-[680px]:text-[25px] max-[680px]:leading-[35px]">
                 Hubungi Kami!
-              </h4>
+              </h1>
             </div>
             <div className="mt-[17.5px] text-[16px] leading-[23px]">
               Untuk informasi lebih lanjut mengenai layanan kami, Anda dapat segera menghubungi melalui kontak yang

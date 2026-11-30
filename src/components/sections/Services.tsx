@@ -2,7 +2,8 @@ import { SERVICE_CARDS } from '../../content/home'
 import { WA_URL } from '../../lib/site'
 import { Icon } from '../ui/Sprite'
 
-export function Services() {
+export function Services({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' } = {}) {
+  const Heading = headingLevel
   return (
     <section className="bg-navy py-[70px] max-[1023px]:pt-[50px] max-[1023px]:pb-[70px]">
       <div className="pw grid grid-cols-[361.922fr_760.969fr] items-center gap-x-[3.2%] max-[1023px]:grid-cols-1 max-[1023px]:gap-y-[30px]">
@@ -11,9 +12,9 @@ export function Services() {
             Layanan Kami
           </div>
           <div className="pt-[10px] pb-[16px]">
-            <h1 className="font-albert text-[32px] leading-[35px] font-semibold tracking-[-0.64px] text-white">
+            <Heading className="font-albert text-[32px] leading-[35px] font-semibold tracking-[-0.64px] text-white">
               Solusi Jual Beli AC dan Elektronik Bekas
-            </h1>
+            </Heading>
           </div>
           <div className="pt-[30px]">
             {['Terima AC Bekas Segala Kondisi', 'Sertakan Foto dan Lokasinya', 'Harga Cocok Siap Ambil Ke Lokasi'].map(

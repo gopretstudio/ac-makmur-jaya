@@ -1,18 +1,30 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { BlogPost } from '../components/blog/BlogPost'
+import { articleLd, breadcrumbLd, seoHead } from '../lib/seo'
 
 export const Route = createFileRoute('/jual-barang-elektronik-bekas')({
-  head: () => ({
-    meta: [
-      { title: 'Jual Barang Elektronik Bekas – AC Makmur Jaya' },
-      {
-        name: 'description',
-        content:
-          'AC Makmur Jaya | Jual Beli AC Bekas dan Barang Elektronik Lainnya di Tangerang. Hubungi: 083152828047',
-      },
-      { name: 'robots', content: 'max-image-preview:large' },
-    ],
-  }),
+  head: () =>
+    seoHead({
+      title: 'Jual Barang Elektronik Bekas – AC Makmur Jaya',
+      description:
+        'Jual barang elektronik bekas di Tangerang dan Jakarta: kulkas, mesin cuci, TV, komputer. Penawaran wajar dan pengambilan langsung ke lokasi Anda.',
+      path: '/jual-barang-elektronik-bekas',
+      type: 'article',
+      image: 'https://www.acmakmurjaya.com/images/artikel-2.jpg',
+      jsonLd: [
+        articleLd({
+          headline: 'Jual Barang Elektronik Bekas',
+          description:
+            'Cara menjual barang elektronik bekas di Tangerang dan Jakarta: jenis barang yang diterima, penawaran harga, dan pengambilan ke lokasi.',
+          image: '/images/artikel-2.jpg',
+          path: '/jual-barang-elektronik-bekas',
+        }),
+        breadcrumbLd([
+          { name: 'Home', path: '/' },
+          { name: 'Jual Barang Elektronik Bekas', path: '/jual-barang-elektronik-bekas' },
+        ]),
+      ],
+    }),
   component: PostElt,
 })
 

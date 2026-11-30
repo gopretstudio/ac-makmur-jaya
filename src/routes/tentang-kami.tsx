@@ -1,17 +1,20 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { TentangKamiPage } from '../components/pages/SubPages'
+import { breadcrumbLd, seoHead } from '../lib/seo'
 
 export const Route = createFileRoute('/tentang-kami')({
-  head: () => ({
-    meta: [
-      { title: 'Tentang Kami – Jual Beli AC Bekas Tangerang' },
-      {
-        name: 'description',
-        content:
-          'AC Makmur Jaya | Jual Beli AC Bekas dan Barang Elektronik Lainnya di Tangerang. Hubungi: 083152828047',
-      },
-      { name: 'robots', content: 'max-image-preview:large' },
-    ],
-  }),
+  head: () =>
+    seoHead({
+      title: 'Tentang Kami – AC Makmur Jaya',
+      description:
+        'Profil AC Makmur Jaya: usaha jual beli AC bekas dan barang elektronik bekas di Tangerang dan Jakarta, menerima segala kondisi dengan harga wajar.',
+      path: '/tentang-kami',
+      jsonLd: [
+        breadcrumbLd([
+          { name: 'Home', path: '/' },
+          { name: 'Tentang Kami', path: '/tentang-kami' },
+        ]),
+      ],
+    }),
   component: TentangKamiPage,
 })

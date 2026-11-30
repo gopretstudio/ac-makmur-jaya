@@ -9,29 +9,16 @@ import { SubBanner } from '../components/sections/PageHero'
 import { Services } from '../components/sections/Services'
 import { WelcomeBand } from '../components/sections/WelcomeBand'
 import { WhyUs } from '../components/sections/WhyUs'
+import { seoHead } from '../lib/seo'
 
 export const Route = createFileRoute('/')({
-  head: () => ({
-    meta: [
-      {
-        title: 'Jual Beli AC Bekas Tangerang – AC Makmur Jaya',
-      },
-      {
-        name: 'description',
-        content:
-          'AC Makmur Jaya | Jual Beli AC Bekas dan Barang Elektronik Lainnya di Tangerang. Hubungi: 083152828047',
-      },
-      {
-        name: 'keywords',
-        content:
-          'AC Makmur Jaya, jual beli ac bekas tangerang, jual beli ac bekas jakarta, jual barang barang elektronik bekas, jual beli AC bekas, jual AC rusak, jual AC mati total, terima AC tidak terpakai, beli AC bekas, jual beli barang elektronik bekas, jual elektronik bekas Tangerang, jual elektronik bekas Jakarta, jual beli AC bekas Jabodetabek, harga AC bekas Tangerang, jual AC rusak di Tangerang, terima AC bekas datang ke lokasi, tempat jual barang bekas Jakarta, jual beli barang bekas Jakarta, jual beli barang bekas tangerang, jual barang elektronik bekas',
-      },
-      { name: 'robots', content: 'max-image-preview:large' },
-      { name: 'generator', content: 'WordPress 7.1.3' },
-      { name: 'google-site-verification', content: '_tj7GnDRw57JIxshqco0ijSqXLugSlSYBKpCcOtIy28' },
-    ],
-    links: [{ rel: 'canonical', href: 'https://www.acmakmurjaya.com/' }],
-  }),
+  head: () =>
+    seoHead({
+      title: 'Jual Beli AC Bekas Tangerang – AC Makmur Jaya',
+      description:
+        'Jual beli AC bekas & elektronik bekas di Tangerang dan Jakarta. Terima AC rusak atau mati total, ambil langsung ke lokasi. WA 0831-5282-8047.',
+      path: '/',
+    }),
   component: HomePage,
 })
 

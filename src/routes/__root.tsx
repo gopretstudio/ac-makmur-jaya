@@ -2,18 +2,28 @@ import { createRootRoute, HeadContent, Link, Scripts } from '@tanstack/react-rou
 import { SiteChrome } from '../components/layout/SiteChrome'
 import { SiteFooter } from '../components/layout/SiteFooter'
 import { Sprite } from '../components/ui/Sprite'
+import { localBusinessLd, websiteLd } from '../lib/seo'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
   head: () => ({
-    meta: [{ charSet: 'utf-8' }, { name: 'viewport', content: 'width=device-width, initial-scale=1, minimum-scale=1' }],
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1, minimum-scale=1' },
+      { name: 'theme-color', content: '#09235e' },
+    ],
     links: [
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', type: 'image/png', href: '/images/favicon.png' },
       { rel: 'apple-touch-icon', href: '/images/favicon.png' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
+      { rel: 'sitemap', type: 'application/xml', href: '/sitemap.xml' },
     ],
+    scripts: [localBusinessLd, websiteLd].map((data) => ({
+      type: 'application/ld+json',
+      children: JSON.stringify(data),
+    })),
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFound,

@@ -134,6 +134,46 @@ npx tsc --noEmit   # cek tipe
 Aturan yang disesuaikan di `biome.json`: `suspicious.noArrayIndexKey` mati (daftar statis), lebar baris 120,
 kutip tunggal, tanpa titik koma, JSX kutip ganda, `css.parser.tailwindDirectives` aktif untuk Tailwind v4.
 
+## SEO
+
+Semua metadata halaman dibangkitkan lewat `src/lib/seo.ts` (`seoHead`), jadi tidak ada tag yang lupa dipasang.
+
+| Elemen | Status |
+| --- | --- |
+| `<title>` unik per halaman | 29–60 karakter, berakhiran nama brand |
+| `meta description` unik | 145–160 karakter |
+| Canonical (`rel=canonical`) | setiap halaman, absolut ke `https://www.acmakmurjaya.com` |
+| `hreflang="id"` | setiap halaman |
+| Open Graph | `og:type`, `og:site_name`, `og:locale`, `og:title/description/url/image` (1200×630) |
+| Twitter Card | `summary_large_image` + title/description/image |
+| `robots` | `index, follow, max-image-preview:large, max-snippet:-1` |
+| Structured data | `LocalBusiness` + `WebSite` (global), `BreadcrumbList` (semua subhalaman), `BlogPosting` (2 artikel) |
+| Heading | tepat satu `<h1>` per halaman; section lain `<h2>`/`<h3>` |
+| `sitemap.xml` | 6 URL dengan `lastmod`, `changefreq`, `priority` |
+| `robots.txt` | allow all + referensi sitemap |
+| Gambar | `alt` deskriptif, `width`/`height` eksplisit (cegah CLS), hero `fetchPriority="high"` |
+| `lang="id"` + `theme-color` | di `src/routes/__root.tsx` |
+
+### Mengubah domain / OG image
+
+- Domain, nama, telepon, email, dan area layanan untuk SEO ada di `src/lib/seo.ts` (`SITE_URL`, `SITE_NAME`, `SITE_*`).
+- Setelah domain aktif: perbarui `SITE_URL`, `public/sitemap.xml`, dan `public/robots.txt` agar memakai domain final.
+- Gambar share (`public/images/og-image.jpg`) berukuran 1200×630; ganti bila artwork berubah.
+
+### Search Console
+
+Tag verifikasi milik situs referensi sudah dihapus. Setelah domain tersambung:
+
+1. Tambahkan properti `https://www.acmakmurjaya.com` di [Google Search Console](https://search.google.com/search-console).
+2. Salin token verifikasi ke `meta name="google-site-verification"` (root route) atau verifikasi via DNS.
+3. Kirim `https://www.acmakmurjaya.com/sitemap.xml` lewat menu **Sitemaps**.
+
+### Yang sengaja tidak dipakai
+
+- `meta keywords` (diabaikan mesin pencari modern).
+- `meta generator` palsu (sebelumnya terwarisi dari situs referensi).
+- Pencarian internal belum diindeks (fitur UI), jadi tidak ada `SearchAction` di structured data.
+
 ## Deploy
 
 ### Manual (CLI)
